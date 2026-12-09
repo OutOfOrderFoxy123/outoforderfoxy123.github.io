@@ -1,82 +1,726 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>website</title>
-  <style>
-    body{
-      font-family: "Poppins", wingdings;}
-    }
-    /* CSS goes here. It decides how things look. */
-    body {h1{color:lavenderblush;}
-      font-family: system-ui, sans-serif;
-      margin: 2rem;
-    }
-    body {
-      background: #fff7ed;
-      color: #431407;
-    }
-    h1 {
-      color: #ea580c;
-    }
-    body {
-      background: linear-gradient(0deg,#fde68a, #fca5a5);
-      min-height: 100vh;}
-    body {
-  max-width: 40rem;
-  margin: 3rem auto;
-  padding: 0 1rem;
-  text-align: center;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Learning Journey | SUTD ISTD</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
 }
-    a {
-  color: #ea580c;
-  padding: 0 0.2em;
-  border-radius: 0.3em;
-  transition: background 0.2s, color 0.2s;
+
+:root {
+    --navy: #183568;
+    --blue: #31569a;
+    --light: #f3f5f9;
+    --dark: #172033;
+    --grey: #667085;
+    --white: #ffffff;
 }
-a:hover {
-  background: #ea580c;
-  color: white;
-}
-    .special-font {
+
+body {
     font-family: Arial, sans-serif;
-    font-size: 24px;
+    background: var(--white);
+    color: var(--dark);
+    line-height: 1.7;
+}
+
+/* NAVIGATION */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.logo {
+    font-size: 19px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+/* HERO */
+.hero {
+    min-height: 570px;
+    padding: 110px 10%;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(120deg, #142d57, #4269a5);
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero .tag {
+    color: #d5e1ff;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.1;
+    margin: 25px 0;
+}
+
+.hero p {
+    font-size: 18px;
+    color: #e2e9f5;
+    max-width: 650px;
+}
+
+.hero-btn {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 25px;
+    background: white;
+    color: var(--navy);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.hero-btn:hover {
+    background: #dce7ff;
+    transform: translateY(-3px);
+}
+
+/* GENERAL SECTIONS */
+section {
+    padding: 85px 10%;
+}
+
+.section-tag {
+    color: var(--blue);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 3px;
     font-weight: bold;
 }
-  </style>
+
+.section-title {
+    font-size: 36px;
+    margin: 10px 0 15px;
+    color: var(--navy);
+}
+
+.section-intro {
+    color: var(--grey);
+    max-width: 700px;
+    margin-bottom: 40px;
+}
+
+/* INTRODUCTION */
+.intro {
+    background: var(--light);
+}
+
+.intro-box {
+    border-left: 5px solid var(--blue);
+    padding: 25px 30px;
+    background: white;
+    border-radius: 5px;
+    max-width: 850px;
+}
+
+/* LEARNINGS */
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.learning-card {
+    padding: 30px;
+    background: var(--light);
+    border-radius: 8px;
+    transition: 0.3s;
+    border-bottom: 4px solid transparent;
+}
+
+.learning-card:hover {
+    transform: translateY(-6px);
+    border-bottom: 4px solid var(--blue);
+}
+
+.card-icon {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.learning-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.learning-card p {
+    font-size: 14px;
+    color: var(--grey);
+}
+
+/* WORKSHOP REFLECTIONS */
+.reflections {
+    background: var(--light);
+}
+
+.reflection-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.reflection-card {
+    background: white;
+    padding: 28px;
+    border-radius: 8px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.04);
+}
+
+.reflection-card .number {
+    color: var(--blue);
+    font-weight: bold;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.reflection-card h3 {
+    color: var(--navy);
+    margin: 8px 0 12px;
+}
+
+.reflection-card p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* CHALLENGES */
+.challenge-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+    align-items: center;
+}
+
+.challenge-box {
+    background: var(--navy);
+    color: white;
+    padding: 35px;
+    border-radius: 8px;
+}
+
+.challenge-box h3 {
+    margin-bottom: 15px;
+}
+
+.challenge-box p {
+    color: #dce5f5;
+    margin-bottom: 15px;
+}
+
+.challenge-points {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.point {
+    border-left: 3px solid var(--blue);
+    padding-left: 20px;
+}
+
+.point h3 {
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.point p {
+    color: var(--grey);
+    font-size: 14px;
+}
+
+/* GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.gallery-item {
+    height: 210px;
+    background: #e1e6ef;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--grey);
+    text-align: center;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* FINAL REFLECTION */
+.final {
+    background: linear-gradient(120deg, #183568, #4269a5);
+    text-align: center;
+    color: white;
+}
+
+.final h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.final p {
+    max-width: 750px;
+    margin: auto;
+    color: #e2e9f5;
+}
+
+/* FOOTER */
+footer {
+    padding: 25px;
+    text-align: center;
+    color: var(--grey);
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .learning-grid,
+    .takeaway-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .reflection-list,
+    .challenge-container {
+        grid-template-columns: 1fr;
+    }
+
+    nav ul {
+        gap: 12px;
+    }
+}
+
+@media(max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    section {
+        padding: 60px 7%;
+    }
+
+    .learning-grid,
+    .takeaway-grid,
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 80px 7%;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+}
+</style>
 </head>
+
 <body>
-  <!-- HTML goes here. It decides what's on the page. -->
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="logo">SUTD | MY JOURNEY</div>
+
+    <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#learning">Learnings</a></li>
+        <li><a href="#reflections">Reflections</a></li>
+        <li><a href="#challenges">Challenges</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+    </ul>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+    <div class="hero-content">
+        <div class="tag">ISTD Computing & Design Learning Programme</div>
+
+        <h1>Learning Beyond the Screen.</h1>
+
+        <p>
+            Ten days of coding, experimentation and innovation.
+            Discover my journey of developing technical skills,
+            overcoming challenges and exploring the possibilities
+            of computing and design.
+        </p>
+
+        <a href="#about" class="hero-btn">Explore My Journey →</a>
+    </div>
+</header>
+
+<!-- INTRODUCTION -->
+<section class="intro" id="about">
+    <div class="section-tag">01 / Introduction</div>
+    <h2 class="section-title">A Journey of Discovery</h2>
+
+    <p class="section-intro">
+        The ISTD Computing & Design Learning Programme at SUTD
+        provided an opportunity to explore different areas of
+        computing through hands-on workshops and challenges.
+    </p>
+
+    <div class="intro-box">
+        <p>
+            Throughout the programme, I explored Python programming,
+            artificial intelligence, website development, physical
+            computing, robotics and competitive programming.
+            Beyond acquiring technical knowledge, I learned to
+            approach unfamiliar problems with curiosity, persistence
+            and creativity.
+        </p>
+    </div>
+</section>
+
+<!-- KEY LEARNINGS -->
+<section id="learning">
+    <div class="section-tag">02 / What I Learned</div>
+    <h2 class="section-title">Key Technical Learnings</h2>
+
+    <p class="section-intro">
+        The programme introduced me to several important areas
+        of computing and demonstrated how they can be applied
+        to solve real-world problems.
+    </p>
+
+    <div class="learning-grid">
+
+        <div class="learning-card">
+            <div class="card-icon">💻</div>
+            <h3>Python Programming</h3>
+            <p>
+                Developed my understanding of Python syntax,
+                functions, input/output and algorithmic thinking.
+                Learned to translate problems into logical
+                instructions that a computer can execute.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <div class="card-icon">🤖</div>
+            <h3>Artificial Intelligence</h3>
+            <p>
+                Explored AI coding agents and computer vision.
+                Learned that AI can assist software development,
+                but its outputs must be tested, evaluated and
+                refined to ensure reliability.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <div class="card-icon">🌐</div>
+            <h3>Web Development</h3>
+            <p>
+                Learned to create websites using HTML and CSS.
+                Explored how colours, fonts and layouts influence
+                user experience, and how websites can be published
+                through GitHub.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <div class="card-icon">⚡</div>
+            <h3>Physical Computing</h3>
+            <p>
+                Discovered how Raspberry Pi computers, sensors
+                and electronic components interact to create
+                physical prototypes and connected systems.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <div class="card-icon">🧠</div>
+            <h3>Competitive Programming</h3>
+            <p>
+                Strengthened my problem-solving abilities through
+                algorithmic techniques such as binary search,
+                sorting and analysing time complexity.
+            </p>
+        </div>
+
+        <div class="learning-card">
+            <div class="card-icon">🦾</div>
+            <h3>Robotics</h3>
+            <p>
+                Explored how robots use sensors to perceive their
+                surroundings, make decisions and execute movements.
+                Understood the importance of testing and iteration.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- WORKSHOP REFLECTIONS -->
+<section class="reflections" id="reflections">
+    <div class="section-tag">03 / Personal Reflections</div>
+    <h2 class="section-title">Learning Through Experience</h2>
+
+    <p class="section-intro">
+        Each workshop presented a different opportunity to
+        develop my skills and understand the practical
+        applications of computing.
+    </p>
+
+    <div class="reflection-list">
+
+        <div class="reflection-card">
+            <div class="number">WORKSHOP 01</div>
+            <h3>Python & Competitive Programming</h3>
+            <p>
+                I learned that solving programming problems
+                requires more than simply writing code that works.
+                It is equally important to consider efficiency,
+                edge cases and time complexity. I became more
+                aware of how choosing an appropriate algorithm
+                can significantly improve performance.
+            </p>
+        </div>
+
+        <div class="reflection-card">
+            <div class="number">WORKSHOP 02</div>
+            <h3>Building with AI</h3>
+            <p>
+                Working with AI coding agents showed me how
+                artificial intelligence can accelerate software
+                development. However, I also realised that AI
+                generated solutions are not always reliable.
+                Giving clear instructions and systematically
+                testing outputs are essential.
+            </p>
+        </div>
+
+        <div class="reflection-card">
+            <div class="number">WORKSHOP 03</div>
+            <h3>Website Development</h3>
+            <p>
+                Creating a website allowed me to combine
+                technical knowledge with creativity. I learned
+                how HTML provides structure while CSS controls
+                visual presentation. I also discovered the
+                importance of designing websites with users
+                in mind.
+            </p>
+        </div>
+
+        <div class="reflection-card">
+            <div class="number">WORKSHOP 04</div>
+            <h3>Raspberry Pi</h3>
+            <p>
+                The Raspberry Pi workshop introduced me to
+                physical computing. I gained an appreciation
+                of how software can interact with hardware,
+                sensors and electronic components to produce
+                tangible results beyond a computer screen.
+            </p>
+        </div>
+
+        <div class="reflection-card">
+            <div class="number">WORKSHOP 05</div>
+            <h3>Robotics & AI</h3>
+            <p>
+                Through robotics activities, I explored how
+                computer vision and sensor inputs can be used
+                to control physical movements. I understood
+                that intelligent systems require coordination
+                between software, hardware and their environment.
+            </p>
+        </div>
+
+        <div class="reflection-card">
+            <div class="number">WORKSHOP 06</div>
+            <h3>Thymio Robotics</h3>
+            <p>
+                Experimenting with the Thymio robot helped me
+                understand the relationship between sensing,
+                decision-making and movement. I learned the
+                importance of observing a robot's behaviour
+                and refining its instructions through repeated
+                experimentation.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CHALLENGES -->
+<section id="challenges">
+    <div class="section-tag">04 / Overcoming Obstacles</div>
+    <h2 class="section-title">Challenges & Growth</h2>
+
+    <p class="section-intro">
+        Learning unfamiliar technologies was not always easy.
+        These experiences taught me to become more adaptable
+        and persistent when approaching difficult problems.
+    </p>
+
+    <div class="challenge-container">
+
+        <div class="challenge-box">
+            <h3>My Biggest Challenge</h3>
+            <p>
+                One significant challenge was translating
+                unfamiliar problem statements into working
+                code, particularly when dealing with
+                algorithmic problems.
+            </p>
+
+            <p>
+                Some solutions that appeared correct initially
+                failed when tested against edge cases or
+                larger inputs. This required me to rethink
+                my approach instead of simply modifying
+                individual lines of code.
+            </p>
+        </div>
+
+        <div class="challenge-points">
+
+            <div class="point">
+                <h3>01. Breaking Problems Down</h3>
+                <p>
+                    I learned to divide complex problems into
+                    smaller, manageable steps before attempting
+                    to implement a solution.
+                </p>
+            </div>
+
+            <div class="point">
+                <h3>02. Testing and Debugging</h3>
+                <p>
+                    Rather than assuming my code was correct,
+                    I learned to test different inputs,
+                    identify errors and refine my approach.
+                </p>
+            </div>
+
+            <div class="point">
+                <h3>03. Learning from Others</h3>
+                <p>
+                    Discussions and collaboration helped me
+                    consider alternative approaches and
+                    understand concepts from different
+                    perspectives.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
 
 
-  <script>
-    button.addEventListener("click", () => { document.body.style.background = "pink" })
-    // JavaScript goes here. It makes things happen.
+<!-- PHOTO GALLERY -->
+<section id="gallery">
+    <div class="section-tag">06 / Memories</div>
+    <h2 class="section-title">Moments from the Programme</h2>
 
-  </script>
+    <p class="section-intro">
+        A collection of photographs documenting my learning
+        experiences, workshop activities and memorable moments
+        at SUTD.
+    </p>
+
+    <div class="gallery-grid">
+
+        <div class="gallery-item">
+            <img src="images/python.jpg"
+                 alt="Python workshop"
+                 onerror="this.style.display='none';
+                 this.parentElement.innerHTML='Python Workshop Photo';">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/robotics.jpg"
+                 alt="Robotics workshop"
+                 onerror="this.style.display='none';
+                 this.parentElement.innerHTML='Robotics Workshop Photo';">
+        </div>
+
+        <div class="gallery-item">
+            <img src="images/team.jpg"
+                 alt="Team photograph"
+                 onerror="this.style.display='none';
+                 this.parentElement.innerHTML='Team Photograph';">
+        </div>
+
+    </div>
+</section>
+
+<!-- FINAL REFLECTION -->
+<section class="final">
+    <h2>More Than Just Coding.</h2>
+
+    <p>
+        Looking back, the ISTD Computing & Design Learning
+        Programme has been an invaluable learning experience.
+        It has strengthened my technical foundation, expanded
+        my understanding of emerging technologies and encouraged
+        me to approach challenges with curiosity and confidence.
+
+        Most importantly, I have learned that innovation
+        begins with the willingness to explore, experiment
+        and never stop learning.
+    </p>
+</section>
+
+<footer>
+    <p>ISTD Computing & Design Learning Programme | SUTD</p>
+    <p>My Learning Journey • 30 November – 11 December 2026</p>
+</footer>
+
 </body>
-  <h1>Hi</h1>
-  <p>something about you something about me 20 words about me something about me something about me what you like what you are into what you want</p>
 </html>
-
-<ul>
-  <li>
-    thing1
-  </li>
-  <li>
-    thing2
-  </li>
-  <li>
-    thing3
-  </li>
-</ul>
-<p class="special-font">Click link below.</p>
-ffff<<a href="https://www.youtube.com/watch?v=xvFZjo5PgG0">
-  my favorite video
-</a>
-🤬🤬🤬
-<button></button>
-<img
-  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuYcHqH71ihD762j8yvGM1Y-artDhD2CM54mgU-3NM0Q&s=10">
